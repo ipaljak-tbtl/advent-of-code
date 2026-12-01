@@ -1,0 +1,11 @@
+var input = read lines(int)
+
+var counts = input.frequencies()
+
+var sol1 = counts.most_common(3).map(|(x, _)| x).product()
+
+out(sol1)
+
+var sol2 = counts.sorted_by_key(|(_, v)| v).take(3).map(|(x, _)| x).product()
+
+out(sol2)
