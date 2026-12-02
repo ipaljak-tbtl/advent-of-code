@@ -1,0 +1,33 @@
+var input = read text
+
+var waypoints = "roygbv"
+
+fn calc_dist(input) {
+    var pos = 0
+    var dist = 0
+
+    for step in input {
+        var dx = step - pos
+
+        if dx < 1 {
+            dist += 6 - abs(dx)
+        } else {
+            dist += dx
+        }
+
+        pos = step
+    }
+
+    dist
+}
+
+var input = input.map(|c| match waypoints.position((|x| x == c)) {
+    Some(index) => index,
+    None => panic("Invalid character"),
+})
+
+
+var sorted_input = input.sorted_by_key(|x| if x == 0 { -6 } else { -x })
+
+out("p1 {calc_dist(input)}")
+out("p2 {calc_dist(sorted_input)}")
