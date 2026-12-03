@@ -1,0 +1,35 @@
+var input = read grid(char)
+
+var trees = Vec()
+
+var square_cnt = 0
+
+for (x, y) in input.positions() {
+    if input[x, y] == '#' {
+        trees.push((x, y))
+    }
+}
+
+for tree_pair in trees.combinations(2) {
+    var t1 = tree_pair[0]
+    var t2 = tree_pair[1]
+
+
+    var dx = t2.0 - t1.0
+    var dy = t2.1 - t1.1
+
+    var t3 = (t1.0 - dy, t1.1 + dx)
+    var t4 = (t2.0 - dy, t2.1 + dx)
+
+
+    if !input.contains(t3.0, t3.1) || !input.contains(t4.0, t4.1) {
+        continue
+    }
+
+    if input[t3.0, t3.1] == '#' && input[t4.0, t4.1] == '#' {
+        square_cnt += 1
+    }
+}
+
+
+out(square_cnt / 2)
